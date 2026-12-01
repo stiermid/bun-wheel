@@ -27,17 +27,3 @@ updates:
       actions-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
-
-  - package-ecosystem: "pre-commit"
-    directory: "/"
-    commit-message:
-      prefix: "chore(pre-commit)"
-    schedule:
-      interval: "weekly"
-    groups:
-      hooks-minor-patch:
-        patterns: ["*"]
-        # Coordinate uv hook updates with setup-uv's with.version pin in
-        # .github/workflows/update-bun.yml; Dependabot cannot sync that input.
-        exclude-patterns: ["*uv-pre-commit*"]
-        update-types: ["minor", "patch"]
