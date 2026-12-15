@@ -1,15 +1,13 @@
 version: 2
 
-# Batch routine updates to limit CI runs across the wheel-build matrix.
-# Major updates get individual PRs.
+# uv runs weekly; minor/patch updates are batched to limit CI runs across the
+# wheel-build matrix while majors get individual PRs. GitHub Actions runs
+# monthly, with each action update as its own PR.
 updates:
   - package-ecosystem: "uv"
     directory: "/"
-    commit-message:
-      prefix: "chore(python)"
     schedule:
       interval: "weekly"
-    # Keep transitive dependencies in uv.lock up to date as well.
     allow:
       - dependency-type: "all"
     groups:
@@ -19,11 +17,5 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    commit-message:
-      prefix: "chore(actions)"
     schedule:
-      interval: "weekly"
-    groups:
-      actions-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+      interval: "monthly"
